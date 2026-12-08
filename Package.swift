@@ -96,8 +96,9 @@ let package = Package(
         .product(name: "MaterialX", package: "MetaMaterialX"),
       ],
       resources: [
-        // .copy("libraries"), TODO: fix swift-bundler Metal compilation.
-        .process("Resources")
+        // ships only the materialx mtlx definitions so no metal sources get compiled
+        .copy("libraries"),
+        .process("Resources"),
       ],
       cxxSettings: [
         .define("PXR_PYTHON_SUPPORT_ENABLED", to: "1", .when(platforms: Arch.OS.python.platform)),
@@ -122,7 +123,7 @@ func usd(_ name: String) -> Package.Dependency
   if let root = ProcessInfo.processInfo.environment["SWIFTUSD_PACKAGES"] {
     return .package(path: "\(root)/\(name)")
   }
-  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.10")
+  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.14")
 }
 
 enum Arch
